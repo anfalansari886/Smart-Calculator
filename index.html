@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Result & Percentage Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero-card">
+        <div>
+          <p class="eyebrow">Smart Academic Tool</p>
+          <h1>Student Result & Percentage Calculator</h1>
+          <p class="hero-copy">
+            Enter student details and marks to instantly compute percentages,
+            grades, and pass/fail results.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="themeToggle" class="secondary-btn" type="button">🌙 Dark Mode</button>
+          <button id="resetBtn" class="secondary-btn" type="button">Reset</button>
+          <button id="printBtn" class="secondary-btn" type="button">Print</button>
+          <button id="pdfBtn" class="primary-btn" type="button">Download PDF</button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="card form-card">
+          <div class="card-header">
+            <h2>Student Information</h2>
+            <span class="chip">Live calculations</span>
+          </div>
+
+          <div class="student-grid">
+            <label>
+              <span>Name</span>
+              <input id="studentName" type="text" placeholder="Enter student name" />
+            </label>
+            <label>
+              <span>Roll No.</span>
+              <input id="studentRoll" type="text" placeholder="Enter roll number" />
+            </label>
+            <label>
+              <span>Class</span>
+              <input id="studentClass" type="text" placeholder="e.g. 10" />
+            </label>
+            <label>
+              <span>Section</span>
+              <input id="studentSection" type="text" placeholder="e.g. A" />
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <div class="table-header">
+              <h3>Subject Marks</h3>
+              <button id="addSubjectBtn" class="primary-btn" type="button">+ Add Subject</button>
+            </div>
+            <table class="subject-table">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Obtained</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="subjectRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card result-card" id="resultCard">
+          <div class="card-header">
+            <h2>Result Summary</h2>
+            <span id="resultBadge" class="badge pending">Pending</span>
+          </div>
+
+          <div class="result-hero">
+            <div>
+              <p class="result-label">Student</p>
+              <h3 id="summaryName">Student Name</h3>
+              <p id="summaryMeta" class="muted">Roll No. — Class — Section</p>
+            </div>
+            <div class="big-score">
+              <span id="displayPercentage">0%</span>
+              <small>Percentage</small>
+            </div>
+          </div>
+
+          <div id="validationMessage" class="validation-message"></div>
+
+          <div class="stats-grid">
+            <article class="stat-box">
+              <p>Total Obtained</p>
+              <h4 id="totalObtained">0</h4>
+            </article>
+            <article class="stat-box">
+              <p>Total Marks</p>
+              <h4 id="totalMarks">0</h4>
+            </article>
+            <article class="stat-box">
+              <p>Average</p>
+              <h4 id="averageScore">0%</h4>
+            </article>
+            <article class="stat-box">
+              <p>Grade</p>
+              <h4 id="gradeValue">—</h4>
+            </article>
+            <article class="stat-box">
+              <p>Status</p>
+              <h4 id="statusValue">Pending</h4>
+            </article>
+          </div>
+
+          <div class="result-footer">
+            <p id="resultDetails">Enter a few marks to see your result.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
